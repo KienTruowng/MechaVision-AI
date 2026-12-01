@@ -1,12 +1,16 @@
 # MechaVision AI
 
-**Bản bàn giao Dashboard V4:** [trạng thái và giới hạn kiểm chứng](docs/PROJECT_STATUS.md) · [tiếp tục trong phiên Codex mới / khôi phục bundle](docs/HANDOFF.md) · [lộ trình](docs/ROADMAP.md).
+**Real-Time Vision-Based Motion Estimation for Crank-Slider Mechanisms**
 
-**Ước lượng trạng thái bằng thị giác theo thời gian thực cho cơ cấu tay quay–con trượt có ràng buộc vật lý**
+MechaVision AI là nguyên mẫu nghiên cứu nhằm ước lượng trạng thái chuyển động của cơ cấu tay quay–con trượt bằng thị giác máy tính.
 
-MechaVision AI là nguyên mẫu phần mềm phục vụ nghiên cứu và đồ án tốt nghiệp ngành Công nghệ thông tin. Dự án kết hợp thị giác máy tính **OpenCV**, nhận diện điểm đặc trưng bằng **YOLO Pose**, bộ lọc Kalman mở rộng phi tuyến (**EKF**), động học phẳng và bảng điều khiển kỹ thuật **PySide6/PyQtGraph**. Mục tiêu là xây dựng quy trình đo, ước lượng và đánh giá có thể tái lập.
+Hệ thống kết hợp OpenCV để xử lý hình ảnh, YOLO Pose để nhận diện các điểm đặc trưng, bộ lọc Kalman mở rộng (EKF) để ước lượng trạng thái theo thời gian và mô hình động học để khai thác các ràng buộc hình học của cơ cấu. Kết quả được trình bày qua giao diện giám sát và phân tích kỹ thuật.
 
-> Repository cung cấp bộ mô phỏng, xử lý camera/video, nhận diện dấu màu/ArUco, tích hợp huấn luyện và suy luận YOLO Pose, gán nhãn thủ công, chia dữ liệu theo phiên, hiệu chuẩn, đánh giá và kiểm thử. **Chưa kèm trọng số nhận diện được huấn luyện riêng trên động cơ thực và chưa có bằng chứng xác minh độ chính xác trên cơ cấu thực.** Kết quả mô phỏng không chứng minh hiệu quả trên động cơ LEGO, tốc độ GPU hay khả năng chẩn đoán hư hỏng công nghiệp. Xem [biên bản kiểm chứng](docs/VALIDATION.md) để phân biệt nội dung đã chạy thử và nội dung chưa xác minh.
+Mục tiêu của dự án là xây dựng quy trình quan sát, đo lường, ước lượng và đánh giá chuyển động có thể tái lập; đồng thời khảo sát ảnh hưởng của thông tin hình học đến chất lượng ước lượng khi dữ liệu quan sát có nhiễu hoặc bị che khuất.
+
+**Công nghệ chính:** Python · OpenCV · YOLO Pose · PyTorch · Extended Kalman Filter · NumPy · PySide6 · PyQtGraph
+
+> **Phạm vi kiểm chứng:** Repository bao gồm các công cụ mô phỏng, xử lý camera/video, nhận diện dấu màu/ArUco, chuẩn bị dữ liệu, huấn luyện và suy luận YOLO Pose, hiệu chuẩn, đánh giá và kiểm thử. Repository hiện chưa kèm trọng số YOLO Pose được huấn luyện riêng cho cơ cấu thực; độ chính xác trên cơ cấu thực cần được xác minh bằng thực nghiệm độc lập. Kết quả mô phỏng không thay thế bằng chứng kiểm chứng trên mô hình cơ khí. Xem [biên bản kiểm chứng](docs/VALIDATION.md) để biết nội dung đã chạy thử và nội dung chưa xác minh.
 
 ## 1. Bài toán và phạm vi nghiên cứu
 
